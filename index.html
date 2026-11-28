@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YZ Yetenek Avı · Oyun Tasarımı</title>
+<style>
+  :root{--ink:#1d1d1f;--bg:#f3f1ec;--lime:#a8f04a;--orange:#e0673d;--violet:#5b2ee0;--white:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{padding:48px 20px 24px;max-width:1000px;margin:auto}
+  .tag{font-family:ui-monospace,Menlo,monospace;color:var(--violet);font-weight:700;letter-spacing:.12em;font-size:.85rem}
+  h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0;line-height:1.05}
+  header p{color:#555;margin:0}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  nav a{font-family:ui-monospace,monospace;font-size:.8rem;text-decoration:none;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff}
+  main{max-width:1000px;margin:auto;padding:0 20px 60px;display:grid;gap:22px}
+  section{border:3px solid var(--ink);border-radius:18px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+  section h2{margin:.1em 0 .2em;font-size:1.7rem}
+  .num{font-family:ui-monospace,monospace;font-weight:700;font-size:.85rem;letter-spacing:.1em}
+  .tools{font-family:ui-monospace,monospace;font-size:.8rem;opacity:.7}
+  .s1{background:var(--lime)} .s2{background:var(--white)} .s3{background:var(--orange)} .s4{background:var(--violet);color:#fff} .s5{background:#d4f56a}
+  button{font:inherit;font-weight:700;border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;cursor:pointer}
+  button.ghost{background:#fff;color:var(--ink)}
+  .s4 button{border-color:#fff}
+  /* Poster */
+  .poster-wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+  #poster{width:100%;max-width:380px;border:3px solid var(--ink);border-radius:8px;background:#111}
+  /* Music */
+  .player{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+  .bar{flex:1;min-width:180px;height:12px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#eee}
+  .bar>div{height:100%;width:0;background:var(--violet);transition:width .1s linear}
+  .lyrics{margin-top:14px;font-style:italic;background:#f6f6f6;border-left:4px solid var(--violet);padding:10px 14px;border-radius:6px}
+  /* App */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+  label{display:block;font-weight:600;font-size:.9rem}
+  input,select{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--ink);border-radius:8px;margin-top:4px;background:#fff}
+  .result{margin-top:14px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:14px}
+  .result b{font-size:1.4rem}
+  /* Summary */
+  .s4 a{color:#d9ff9e}
+  details{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 14px;margin-top:8px}
+  summary{cursor:pointer;font-weight:600}
+  /* Teacher */
+  .card{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:16px;margin-top:12px}
+  .opts{display:grid;gap:8px;margin-top:10px}
+  .opts button{background:#fff;color:var(--ink);text-align:left;font-weight:500}
+  .opts button.ok{background:#b9f27a}.opts button.no{background:#ffb4a0}
+  code{background:#eee;padding:1px 5px;border-radius:4px;font-size:.9em}
+  pre{background:#1d1d1f;color:#e8ffd0;padding:12px;border-radius:8px;overflow:auto;font-size:.85rem}
+  footer{text-align:center;font-size:.8rem;color:#777;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">YZ YETENEK AVI · 12 DK</div>
+  <h1>Bölümüm için ürettim:<br>Oyun Tasarımı</h1>
+  <p>Beş kartın hepsi tek sayfada. Deniz Acar</p>
+  <nav>
+    <a href="#afis">1 · Görsel</a><a href="#mars">2 · Müzik</a><a href="#uygulama">3 · Uygulama</a><a href="#ozet">4 · Özet</a><a href="#ogretmen">5 · Öğretmen</a>
+  </nav>
+</header>
+
+<main>
+<!-- 1 -->
+<section class="s1" id="afis">
+  <div class="num">1 · ÖN SOL</div>
+  <h2>Görsel üret</h2>
+  <div class="tools">Bölümünün tanıtım afişi</div>
+  <div class="poster-wrap">
+    <svg id="poster" viewBox="0 0 600 850" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0f6e"/><stop offset="1" stop-color="#e0673d"/></linearGradient>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#a8f04a" stroke-opacity=".35" stroke-width="2"/></pattern>
+      </defs>
+      <rect width="600" height="850" fill="url(#sky)"/>
+      <circle cx="300" cy="330" r="150" fill="#ffd24a"/>
+      <g fill="#2a0f6e"><rect x="150" y="320" width="300" height="10"/><rect x="150" y="350" width="300" height="14"/><rect x="150" y="384" width="300" height="18"/><rect x="150" y="420" width="300" height="22"/></g>
+      <polygon points="0,480 600,480 600,850 0,850" fill="#160a3a"/>
+      <rect x="0" y="480" width="600" height="370" fill="url(#grid)"/>
+      <!-- pixel karakter -->
+      <g transform="translate(250,380)" fill="#a8f04a">
+        <rect x="30" y="0" width="40" height="30"/><rect x="20" y="30" width="60" height="40"/>
+        <rect x="0" y="35" width="20" height="12"/><rect x="80" y="35" width="20" height="12"/>
+        <rect x="25" y="70" width="18" height="30"/><rect x="57" y="70" width="18" height="30"/>
+        <rect x="40" y="10" width="8" height="8" fill="#160a3a"/><rect x="56" y="10" width="8" height="8" fill="#160a3a"/>
+      </g>
+      <!-- gamepad -->
+      <g transform="translate(410,560) rotate(-12)">
+        <rect width="140" height="70" rx="35" fill="#fff"/>
+        <rect x="28" y="30" width="30" height="10" fill="#160a3a"/><rect x="38" y="20" width="10" height="30" fill="#160a3a"/>
+        <circle cx="100" cy="28" r="7" fill="#e0673d"/><circle cx="114" cy="42" r="7" fill="#5b2ee0"/>
+      </g>
+      <text x="40" y="90" fill="#a8f04a" font-family="monospace" font-size="22" font-weight="700" letter-spacing="4">PRESS START ▸</text>
+      <text x="40" y="650" fill="#fff" font-family="system-ui,sans-serif" font-size="78" font-weight="900">OYUN</text>
+      <text x="40" y="730" fill="#ffd24a" font-family="system-ui,sans-serif" font-size="78" font-weight="900">TASARIMI</text>
+      <text x="40" y="790" fill="#fff" font-family="monospace" font-size="20">Hikâye · Mekanik · Kod · Sanat</text>
+      <text x="40" y="820" fill="#a8f04a" font-family="monospace" font-size="16">Oyna. Bozu. Yeniden tasarla.</text>
+    </svg>
+    <div style="flex:1;min-width:220px">
+      <p><b>Fikir:</b> Retro “synthwave” gün batımı ve piksel karakter. Oyun tasarımının dört ayağını (hikâye, mekanik, kod, sanat) tek satırda söylüyor.</p>
+      <p>Afiş SVG olarak çizildi, yani her boyutta keskin.</p>
+      <button onclick="downloadPoster()">PNG olarak indir</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="s2" id="mars">
+  <div class="num">2 · ÖN ORTA</div>
+  <h2>Müzik yap</h2>
+  <div class="tools">Bölümünün 30 saniyelik marşı: 8-bit (chiptune) marş, tarayıcıda canlı sentezleniyor</div>
+  <div class="player">
+    <button id="playBtn" onclick="toggleMarch()">▶ Marşı çal</button>
+    <div class="bar"><div id="prog"></div></div>
+    <span id="time" style="font-family:monospace">0:00 / 0:30</span>
+  </div>
+  <div class="lyrics">
+    “Bir fikirle başlar her seviye,<br>
+    Kodla, çiz, dene, bir daha baştan!<br>
+    Bug'lar düşman, oyuncu dostumuz,<br>
+    Oyun Tasarımı: Press Start, hadi!”
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="s3" id="uygulama">
+  <div class="num">3 · ÖN SAĞ</div>
+  <h2>Uygulama yap</h2>
+  <div class="tools">Mini araç: Boss Dövüşü Denge Hesaplayıcı (DPS ve dövüş süresi)</div>
+  <div class="grid2">
+    <div><label>Boss canı (HP)<input id="hp" type="number" value="5000"></label></div>
+    <div><label>Vuruş hasarı<input id="dmg" type="number" value="45"></label></div>
+    <div><label>Saniyedeki vuruş<input id="aps" type="number" value="1.6" step="0.1"></label></div>
+    <div><label>Kritik şansı (%)<input id="crit" type="number" value="15"></label></div>
+    <div><label>Kritik çarpanı<input id="critx" type="number" value="2" step="0.1"></label></div>
+    <div><label>İsabet oranı (%)<input id="acc" type="number" value="70"></label></div>
+  </div>
+  <div class="result" id="calcOut"></div>
+</section>
+
+<!-- 4 -->
+<section class="s4" id="ozet">
+  <div class="num">4 · ARKA SOL</div>
+  <h2>Özetlet</h2>
+  <div class="tools">Meslekle ilgili video: Jan Willem Nijman (Vlambeer), “The Art of Screenshake” (INDIGO 2013)</div>
+  <p><a href="https://www.youtube.com/results?search_query=The+Art+of+Screenshake+Jan+Willem+Nijman" target="_blank" rel="noopener">Videoyu YouTube'da aç ↗</a></p>
+  <h3>Özet</h3>
+  <p>Konuşmacı sıkıcı, basit bir nişancı oyunuyla başlıyor ve canlı yayında küçük değişiklikler ekleyerek onu “hissi güçlü” bir oyuna dönüştürüyor. Ana fikir: oyunun mekaniği aynı kalsa bile <b>geri bildirim</b> (juice) oyuncunun deneyimini kökten değiştirir.</p>
+  <ul>
+    <li><b>Görsel tepki:</b> Daha büyük mermiler, namlu alevi, çarpma efektleri, düşmanın vurulunca beyaza yanıp sönmesi.</li>
+    <li><b>Fiziksel his:</b> Ekran sarsıntısı, vuruş anında kısa donma (hit pause), geri tepme ve düşmanı itme (knockback).</li>
+    <li><b>Kalıcılık:</b> Düşen kovanlar ve geride kalan cesetler dünyayı daha “gerçek” hissettirir.</li>
+    <li><b>Kamera ve ses:</b> Nişan yönüne kayan kamera ve daha tok, bas ağırlıklı sesler.</li>
+    <li><b>Ders:</b> Bunlar kolay eklenir ama abartılırsa okunabilirliği bozar; dengeyi tasarımcı kurar.</li>
+  </ul>
+  <h3>3 soru</h3>
+  <details><summary>1. “Juice” ne demek ve neden mekaniği değiştirmeden oyunu iyileştirir?</summary><p>Oyuncunun eylemine verilen abartılı görsel/işitsel/fiziksel geri bildirim. Kurallar aynı kalsa bile eylemler daha güçlü ve tatmin edici hissettirir.</p></details>
+  <details><summary>2. Hit pause (vuruş donması) ne işe yarar?</summary><p>Vuruş anında oyunu birkaç kare dondurarak darbeye ağırlık verir; oyuncu isabeti net şekilde “hisseder”.</p></details>
+  <details><summary>3. Ekran sarsıntısını abartmanın riski nedir?</summary><p>Ekran okunaksızlaşır, oyuncu yorulur veya mide bulantısı yaşayabilir; geri bildirim, bilgiyi örtmemeli.</p></details>
+</section>
+
+<!-- 5 -->
+<section class="s5" id="ogretmen">
+  <div class="num">5 · ARKA SAĞ</div>
+  <h2>Öğretmenin olsun</h2>
+  <div class="tools">Zorlandığım konu: Delta Time (kare hızından bağımsız hareket)</div>
+  <div class="card">
+    <p><b>Sorun:</b> Oyun her karede <code>x += 5</code> yaparsa, 60 FPS'te saniyede 300 piksel, 144 FPS'te saniyede 720 piksel gider. Güçlü bilgisayarda karakter daha hızlı koşar.</p>
+    <p><b>Çözüm:</b> Hızı “kare başına” değil “saniye başına” tanımla ve iki kare arasında geçen süreyle (delta time) çarp:</p>
+<pre>// Unity
+transform.position += Vector3.right * hiz * Time.deltaTime;
+// hiz = 300 → her bilgisayarda saniyede 300 birim</pre>
+    <p><b>Dikkat:</b> Fizik işlemleri <code>FixedUpdate</code> içinde sabit adımla yapılır, orada <code>Time.fixedDeltaTime</code> kullanılır.</p>
+  </div>
+  <div class="card">
+    <b>Şimdi seni sınıyorum</b> <span id="score" style="float:right;font-family:monospace"></span>
+    <p id="qText"></p>
+    <div class="opts" id="qOpts"></div>
+    <p id="qFb"></p>
+    <button id="qNext" class="ghost" onclick="nextQ()" style="display:none">Sonraki soru ▸</button>
+  </div>
+</section>
+</main>
+<footer>YZ Yetenek Avı · Oyun Tasarımı · Deniz Acar</footer>
+
+<script>
+/* 1 — Poster indir */
+function downloadPoster(){
+  const svg=new XMLSerializer().serializeToString(document.getElementById('poster'));
+  const img=new Image();
+  img.onload=()=>{const c=document.createElement('canvas');c.width=1200;c.height=1700;
+    const x=c.getContext('2d');x.drawImage(img,0,0,1200,1700);
+    const a=document.createElement('a');a.download='oyun-tasarimi-afis.png';a.href=c.toDataURL('image/png');a.click();};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+
+/* 2 — 30 saniyelik 8-bit marş (120 BPM, 15 ölçü = 30 sn) */
+let ctx=null,playing=false,startT=0,timer=null,nodes=[];
+const N={C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,B3:246.94,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,G5:783.99};
+// melodi: [nota, vuruş]
+const motifA=[['G4',.5],['G4',.5],['C5',1],['E5',.5],['D5',.5],['C5',1],['G4',.5],['A4',.5],['B4',.5],['C5',.5],['D5',2]];
+const motifB=[['E5',.5],['E5',.5],['D5',1],['C5',.5],['B4',.5],['A4',1],['G4',.5],['A4',.5],['B4',.5],['D5',.5],['C5',2]];
+const motifC=[['C5',.5],['E5',.5],['G5',1],['E5',.5],['C5',.5],['D5',1],['B4',.5],['G4',.5],['A4',.5],['B4',.5],['C5',1],['C5',1]];
+const melody=[...motifA,...motifB,...motifA,...motifC,...motifB,...motifC,[null,1],['G4',.5],['C5',.5],['E5',.5],['G5',.5],['C5',4]];
+const bassRoots=['C3','C3','G3','G3','C3','F3','G3','C3','C3','C3','G3','G3','F3','G3','C3'];
+function tone(f,t,d,type,vol){
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
+  o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+d);nodes.push(o);
+}
+function drum(t,snare){
+  const len=snare?.12:.15,b=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,snare?2:5);
+  const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;g.gain.value=snare?.18:.35;
+  if(!snare){const o=ctx.createOscillator(),og=ctx.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);
+    og.gain.setValueAtTime(.5,t);og.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(og).connect(ctx.destination);o.start(t);o.stop(t+.16);nodes.push(o);}
+  s.connect(g).connect(ctx.destination);s.start(t);nodes.push(s);
+}
+function toggleMarch(){
+  if(playing){stopMarch();return;}
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();
+  const beat=.5,t0=ctx.currentTime+.1;startT=t0;nodes=[];
+  let t=t0+4*beat; // 1 ölçü davul girişi
+  melody.forEach(([n,b])=>{if(n)tone(N[n],t,b*beat,'square',.09);t+=b*beat;});
+  for(let bar=0;bar<15;bar++){
+    const r=N[bassRoots[bar]];
+    for(let k=0;k<4;k++){const bt=t0+(bar*4+k)*beat;
+      tone(k%2?r*1.5:r,bt,beat*.9,'triangle',.25);
+      drum(bt,k%2===1);
+      if(bar>=13&&k===3)drum(bt+beat/2,true);
+    }
+  }
+  playing=true;document.getElementById('playBtn').textContent='■ Durdur';
+  timer=setInterval(()=>{const e=Math.min(ctx.currentTime-startT,30);
+    document.getElementById('prog').style.width=(e/30*100)+'%';
+    document.getElementById('time').textContent='0:'+String(Math.max(0,Math.floor(e))).padStart(2,'0')+' / 0:30';
+    if(e>=30)stopMarch(true);},100);
+}
+function stopMarch(done){
+  nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];clearInterval(timer);playing=false;
+  document.getElementById('playBtn').textContent='▶ Marşı çal';
+  if(!done){document.getElementById('prog').style.width='0';document.getElementById('time').textContent='0:00 / 0:30';}
+}
+
+/* 3 — Hesaplayıcı */
+function calc(){
+  const v=id=>parseFloat(document.getElementById(id).value)||0;
+  const hp=v('hp'),dmg=v('dmg'),aps=v('aps'),crit=v('crit')/100,cx=v('critx'),acc=v('acc')/100;
+  const perHit=dmg*(1+crit*(cx-1)),dps=perHit*aps*acc,ttk=dps>0?hp/dps:Infinity;
+  let yorum;
+  if(!isFinite(ttk))yorum='Hasar sıfır, boss ölümsüz.';
+  else if(ttk<30)yorum='Çok kısa: Boss ciddiye alınmaz, fazlarını göremeden biter.';
+  else if(ttk<=120)yorum='İdeal aralık: 2-3 faz ve öğrenilebilir saldırı kalıpları için yeterli.';
+  else if(ttk<=240)yorum='Uzun: Fazlar arası çeşitlilik yoksa sıkıcılaşır.';
+  else yorum='Çok uzun: Hasar sünger (damage sponge) hissi verir, HP\'yi düşür.';
+  document.getElementById('calcOut').innerHTML=
+    `Ortalama vuruş: <b>${perHit.toFixed(1)}</b> · Gerçek DPS: <b>${dps.toFixed(1)}</b><br>`+
+    `Boss'u bitirme süresi: <b>${isFinite(ttk)?(ttk>=60?Math.floor(ttk/60)+' dk '+Math.round(ttk%60)+' sn':ttk.toFixed(1)+' sn'):'∞'}</b>`+
+    `<p style="margin:.5em 0 0">${yorum}</p>`;
+}
+document.querySelectorAll('#uygulama input').forEach(i=>i.addEventListener('input',calc));calc();
+
+/* 5 — Quiz */
+const Q=[
+ {q:'60 FPS\'te Update içinde x += 5 yazdın. 30 FPS\'e düşünce karakter ne olur?',o:['Aynı hızda gider','Yarı hızda gider','İki kat hızlı gider'],a:1,e:'Saniyede yarı kadar kare çalışır, yani yarı kadar ilerler.'},
+ {q:'Kare hızından bağımsız hareket için hangisi doğru?',o:['x += hiz','x += hiz * Time.deltaTime','x += hiz / Time.deltaTime'],a:1,e:'Hız saniye başına tanımlanır, geçen süreyle çarpılır.'},
+ {q:'hiz = 300 ve deltaTime = 0.016 ise o karede kaç birim ilerlenir?',o:['4.8','300','18.75'],a:0,e:'300 × 0.016 = 4.8 birim.'},
+ {q:'Rigidbody ile fizik kuvveti uygulamak için en uygun yer?',o:['Update','FixedUpdate','Start'],a:1,e:'Fizik sabit adımla FixedUpdate içinde çalışır.'},
+ {q:'Oyunu durdurmak için Time.timeScale = 0 yaptın. Time.deltaTime ne olur?',o:['Değişmez','0 olur','1 olur'],a:1,e:'deltaTime ölçeklenir ve 0 olur; ölçeksiz süre için Time.unscaledDeltaTime kullanılır.'}
+];
+let qi=0,sc=0;
+function showQ(){
+  const d=Q[qi];document.getElementById('qText').textContent=(qi+1)+'/'+Q.length+' · '+d.q;
+  document.getElementById('qFb').textContent='';document.getElementById('qNext').style.display='none';
+  document.getElementById('score').textContent='Puan: '+sc;
+  const box=document.getElementById('qOpts');box.innerHTML='';
+  d.o.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;
+    b.onclick=()=>{[...box.children].forEach(c=>c.disabled=true);
+      if(i===d.a){b.classList.add('ok');sc++;document.getElementById('qFb').textContent='✔ Doğru! '+d.e;}
+      else{b.classList.add('no');box.children[d.a].classList.add('ok');document.getElementById('qFb').textContent='✘ Yanlış. '+d.e;}
+      document.getElementById('score').textContent='Puan: '+sc;document.getElementById('qNext').style.display='inline-block';};
+    box.appendChild(b);});
+}
+function nextQ(){
+  qi++;if(qi<Q.length){showQ();return;}
+  document.getElementById('qText').textContent=`Bitti! ${sc}/${Q.length} doğru. `+(sc===Q.length?'Delta time artık senin.':'Yukarıdaki açıklamayı bir daha oku ve tekrar dene.');
+  document.getElementById('qOpts').innerHTML='';document.getElementById('qFb').textContent='';
+  const b=document.getElementById('qNext');b.textContent='Baştan başla ↺';b.onclick=()=>{qi=0;sc=0;b.textContent='Sonraki soru ▸';b.onclick=nextQ;showQ();};
+}
+showQ();
+</script>
+</body>
+</html>
